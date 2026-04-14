@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, total={170mm,257mm}, left=20mm, top=20mm,}
+
+\title{
+\small{You can use this template sheet to write your responses -- {\bf we want only your 
+responses in max 10 pages}, please remove the text of the question, and preserve the order and itemisation. Remove any unnecessary parts, including the title, if you wish. If you do not answer some parts, write "Not Attempted". Submit the pdf. All instructions for the submission are in the coursework: please read them.}}
+\date{Problem Sheet 2}
+
+\begin{document}
+
+\maketitle
+%===========================
+%===========================
+
+\textbf{Question 1 [30]}\\
+
+\begin{enumerate}[label=\alph*)]
+
+  \item The sample spaces are:
+  \begin{itemize}
+    \item Coin: $\Omega_{\text{coin}} = \{H, T\}$
+    \item Die: $\Omega_{\text{die}} = \{1,2,3,4,5,6\}$
+    \item Combined:
+    $\Omega = \{(H,1),(H,2),(H,3),(H,4),(H,5),(H,6),
+    (T,1),(T,2),(T,3),(T,4),(T,5),(T,6)\}$
+  \end{itemize}
+
+  \item Let $A$: coin shows Head, $B$: die shows an odd number.
+  Then $P(A) = \frac{1}{2}$ and $P(B) = \frac{3}{6} = \frac{1}{2}$.
+  Since $A$ and $B$ are independent:
+  \[
+    P(A \cap B) = P(A) \cdot P(B) = \frac{1}{2} \times \frac{1}{2}
+    = \frac{1}{4}
+  \]
+  By the addition rule:
+  \[
+    P(A \cup B) = P(A) + P(B) - P(A \cap B)
+    = \frac{1}{2} + \frac{1}{2} - \frac{1}{4} = \frac{3}{4}
+  \]
+
+  \item A valid probability distribution requires all probabilities
+  to be in $[0,1]$ and sum to $1$.
+  \begin{itemize}
+    \item $U_1$: $\frac{2}{7}+\frac{2}{7}+0+\frac{1}{7}
+    +\frac{1}{7}+\frac{1}{7} = 1$ \textbf{Valid}.
+    \item $U_2$: $\frac{1}{7} + 5\times\frac{1}{6}
+    = \frac{6}{42}+\frac{35}{42} = \frac{41}{42} \neq 1$
+    \textbf{Invalid} (probabilities do not sum to 1).
+    \item $U_3$: contains probability $-\frac{1}{6} < 0$
+    \textbf{Invalid} (negative probability).
+  \end{itemize}
+  Therefore only $U_1$ is valid.
+
+  \item The sample space remains
+  $\Omega = \{H,T\} \times \{1,2,3,4,5,6\}$,
+  but probabilities change. Since coin and die are independent:
+  \[
+    P(\omega, k) = \frac{1}{2} \cdot P_{U_1}(k)
+  \]
+  where $P_{U_1}(1)=P_{U_1}(4)=P_{U_1}(6)=\frac{1}{7}$,
+  $P_{U_1}(3)=P_{U_1}(5)=\frac{2}{7}$, $P_{U_1}(2)=0$.
+
+  \item The outcomes with least probability are $(H,2)$ and $(T,2)$,
+  both with probability $\frac{1}{2}\times 0 = 0$.
+  The best possible outcomes are $(H,3),(H,5),(T,3),(T,5)$,
+  each with probability:
+  \[
+    \frac{1}{2} \times \frac{2}{7} = \frac{1}{7}
+  \]
+
+  \item Using the complement rule:
+  \[
+    P(\text{at least one } 3) = 1 - P(\text{no } 3)^2
+    = 1 - \left(\frac{5}{7}\right)^2
+    = 1 - \frac{25}{49} = \frac{24}{49}
+  \]
+
+  \item The probability of rolling the same number twice with $U_1$:
+  \[
+    P(\text{same}) = \sum_{k} P_{U_1}(k)^2
+    = \left(\frac{1}{7}\right)^2 + 0^2
+    + \left(\frac{2}{7}\right)^2 + \left(\frac{1}{7}\right)^2
+    + \left(\frac{2}{7}\right)^2 + \left(\frac{1}{7}\right)^2
+    = \frac{11}{49}
+  \]
+  With a fair die:
+  \[
+    P(\text{same}) = 6 \times \left(\frac{1}{6}\right)^2
+    = \frac{1}{6}
+  \]
+  Since $\frac{11}{49} \approx 0.2245 > \frac{1}{6} \approx 0.1667$,
+  the unfair die gives a higher probability of matching rolls.
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 1
+
+%===========================
+%===========================
+
+\textbf{Question 2 [14]}\\
+
+\begin{enumerate}[label=\alph*)]
+
+  \item Using the total probability theorem:
+  \[
+    P(V) = P(V|C)P(C) + P(V|S)P(S) + P(V|E)P(E)
+  \]
+  \[
+    = 0.52 \times 0.30 + 0.65 \times 0.50 + 0.85 \times 0.20
+  \]
+  \[
+    = 0.156 + 0.325 + 0.170 = 0.651
+  \]
+  Therefore $65.1\%$ of students voted last year.
+
+  \item We apply Bayes' theorem to find $P(E|V)$:
+  \[
+    P(E|V) = \frac{P(V|E)\cdot P(E)}{P(V)}
+    = \frac{0.85 \times 0.20}{0.651}
+    = \frac{0.170}{0.651} \approx 0.261
+  \]
+  There is approximately a $26.1\%$ probability that a randomly
+  selected voter follows ``Environment''.
+
+  \item The ``Environment'' group already has the highest
+  voting rate ($85\%$), so increasing it further has limited
+  impact. The most effective strategy would be to
+  \textbf{increase the proportion of students who follow
+  ``Environment''} (i.e.\ increase $P(E)$). A larger membership
+  base would directly increase the number of votes cast for
+  the ``Environment'' candidate, gaining more weight in
+  the election.
+
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 2
+
+%===========================
+%===========================
+\textbf{Question 3 [18]}\\
+
+\begin{enumerate}[label=\alph*)]
+
+  \item The general formula for the binomial distribution is:
+  \[
+    P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}
+  \]
+  where $\binom{n}{k} = \frac{n!}{k!(n-k)!}$.
+
+  \item With $n=8$, $k=3$, $p=0.30$:
+  \[
+    P(X=3) = \binom{8}{3}(0.30)^3(0.70)^5
+  \]
+  \[
+    = 56 \times 0.027 \times 0.16807 \approx 0.2541
+  \]
+  Therefore the probability of exactly 3 orders is
+  approximately $25.41\%$.
+
+  \item In the Binomial distribution:
+  \begin{itemize}
+    \item Average number of successes: $\mu = np$
+    \item Most likely number of successes:
+    $\lfloor (n+1)p \rfloor$
+  \end{itemize}
+
+  \item For this case ($n=8$, $p=0.30$):
+  \[
+    \mu = np = 8 \times 0.30 = 2.4
+  \]
+  \[
+    \text{Mode} = \lfloor (8+1)\times 0.30 \rfloor
+    = \lfloor 2.7 \rfloor = 2
+  \]
+
+  \item The mean of $2.4$ means that over many days, the
+  wholesaler expects on average $2.4$ orders per day.
+  The mode of $2$ means the most frequently occurring number
+  of orders is $2$.
+  The event $X=3$ has probability $\approx 25.41\%$, slightly
+  above the mean. This indicates that receiving $3$ orders is
+  a fairly common occurrence, though slightly above the
+  typical daily average.
+
+  \item This property states that once $x$ exceeds the mode
+  (most likely value), the probability of the next outcome
+  decreases monotonically. In other words, the distribution
+  peaks at the mode and then declines --- probabilities
+  increase up to the mode and decrease after it.
+
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 3
+
+
+%===========================
+%===========================
+
+\textbf{Question 4 [20]}\\
+
+\begin{enumerate}[label=\alph*)]
+
+  \item $X$ is the total number of speeding events over
+  8 days. It can take values $X \in \{0,1,2,3,\ldots\}$.
+  The average rate is $\lambda = 0.2 \times 8 = 1.6$.
+
+  \item Yes, a Poisson distribution is appropriate.
+  Speeding events occur randomly and independently at a
+  constant average rate, simultaneous events are negligible,
+  and $X$ is a discrete count --- all conditions for
+  a Poisson model are satisfied.
+
+  \item Using $P(X=k) = \dfrac{\lambda^k e^{-\lambda}}{k!}$
+  with $\lambda = 1.6$:
+
+  \[
+    P(X=2) = \frac{1.6^2 \cdot e^{-1.6}}{2!}
+    = \frac{2.56 \times 0.2019}{2} \approx 0.2584
+  \]
+
+  \[
+    P(X=0) = e^{-1.6} \approx 0.2019
+  \]
+  \[
+    P(X=1) = 1.6 \cdot e^{-1.6} \approx 0.3230
+  \]
+  \[
+    P(X < 2) = P(X=0) + P(X=1)
+    \approx 0.2019 + 0.3230 = 0.5249
+  \]
+
+  \[
+    P(X > 2) = 1 - P(X \leq 2)
+    = 1 - (0.5249 + 0.2584) \approx 0.2167
+  \]
+
+  \item Let $T$ be the waiting time (in days) until the
+  next speeding event. Since speeding follows a Poisson
+  process with rate $\lambda_{\text{day}} = 0.2$ per day,
+  $T$ follows an Exponential distribution with the same rate:
+  \[
+    E[T] = \frac{1}{\lambda_{\text{day}}} = \frac{1}{0.2}
+    = 5 \text{ days}
+  \]
+  The residents are expected to wait \textbf{5 days} on
+  average before the next speeding event. This explains their
+  disappointment: with only $1.6$ events expected over 8 days,
+  the data may not provide strong enough evidence to present
+  to the city council.
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 4
+
+%===========================
+%===========================
+
+\textbf{Question 5 [18]}\\
+
+\begin{enumerate}[label=\alph*)]
+
+  \item We verify two conditions for $f(x) = 2x$ on $[0,1]$:
+  \begin{itemize}
+    \item $f(x) = 2x \geq 0$ for all $x \in [0,1]$. \checkmark
+    \item $\displaystyle\int_0^1 2x\, dx
+    = \left[x^2\right]_0^1 = 1$. \checkmark
+  \end{itemize}
+  Both conditions are satisfied, so $f(x)$ is a valid
+  probability density function.
+
+  \item We verify the claim by computing the mean and variance.
+
+  \textbf{Mean:}
+  \[
+    E[X] = \int_0^1 x \cdot 2x\, dx
+    = \int_0^1 2x^2\, dx
+    = \left[\frac{2x^3}{3}\right]_0^1
+    = \frac{2}{3} \approx 0.667
+  \]
+  This confirms the claimed engagement of approximately $67\%$.
+
+  \textbf{Variance:}
+  \[
+    E[X^2] = \int_0^1 x^2 \cdot 2x\, dx
+    = \int_0^1 2x^3\, dx
+    = \left[\frac{x^4}{2}\right]_0^1 = \frac{1}{2}
+  \]
+  \[
+    \text{Var}(X) = E[X^2] - (E[X])^2
+    = \frac{1}{2} - \frac{4}{9} = \frac{1}{18} \approx 0.056
+  \]
+  The standard deviation is $\sigma = \sqrt{1/18} \approx 0.236$,
+  indicating moderate variability as claimed.
+
+  \item A Normal distribution would \textbf{not} be suitable
+  for the following reasons:
+  \begin{itemize}
+    \item The variable $X$ is bounded in $[0,1]$, whereas the
+    Normal distribution is defined on $(-\infty, +\infty)$.
+    \item The distribution $f(x) = 2x$ is not symmetric:
+    it increases monotonically, unlike the bell-shaped
+    Normal distribution.
+    \item The skewed, triangular shape of $f(x)$ is
+    fundamentally different from the symmetric Normal curve.
+  \end{itemize}
+
+\end{enumerate}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 5
+
+%===========================
+
+\paragraph{Tools and References}
+Perplexity AI (\texttt{perplexity.ai}) was used as an assistive 
+tool to support the organisation and typesetting of responses.
+
+\end{document}
+
+%===========================
+
+\end{document}

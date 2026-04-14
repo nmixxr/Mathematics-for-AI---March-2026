@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, total={170mm,257mm}, left=20mm, top=20mm,}
+
+\title{
+\small{You can use this template sheet to write your responses -- {\bf we want only your 
+responses in max 10 pages}, please remove the text of the question, and preserve the order and itemisation. Remove any unnecessary parts, including the title, if you wish. If you do not answer some parts, write "Not Attempted". Submit the pdf. All instructions for the submission are in the coursework: please read them.}}
+\date{Problem Sheet 1}
+
+\begin{document}
+
+\maketitle
+%===========================
+%===========================
+
+\textbf{Question 1 [9]}\\
+%---------------------------
+Let $C$: ``cycling on the path is allowed'',
+$H$: ``wearing a hi-vis jacket is recommended'',
+$K$: ``cattle roams in the area''.
+
+\begin{enumerate}[label=\alph*)]
+
+  \item $C \land H$
+
+  \item $K \rightarrow \neg C$
+
+  \item $(K \lor \neg C) \rightarrow \neg H$
+
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 1
+
+%===========================
+%===========================
+%--------------------------- 
+\textbf{Question 2 [9]}\\
+\begin{enumerate}[label=\alph*)]
+
+  \item Let $F(x)$: ``$x$ has a Ferrari'',
+  $W(x)$: ``$x$ is wealthy'',
+  $R(x)$: ``$x$ comes from a wealthy family''.
+  \[
+    \forall x\,(F(x) \rightarrow W(x) \lor R(x))
+  \]
+
+  \item Let $L(x,y)$: ``$x$ likes $y$'',
+  $m$: Mary.
+  \[
+    \exists x\,L(x,m) \land \forall x\,\neg L(m,x)
+  \]
+
+  \item Let $B(x)$: ``$x$ is a butler'',
+  $Ly(x)$: ``$x$ is lying'',
+  $G(x)$: ``$x$ is guilty''.
+  \[
+    \exists x\,(B(x) \land (Ly(x) \lor G(x)))
+  \]
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 2
+
+%===========================
+%===========================
+
+%--------------------------- 
+\textbf{Question 3 [8]}\\
+Consider the formula $P = (A \rightarrow B) \rightarrow (B \rightarrow (A \land C))$.
+
+\begin{enumerate}[label=\alph*)]
+
+  \item Assume $A = \mathbf{F}$, $B = \mathbf{T}$, $C = \mathbf{F}$.
+  We evaluate $P$ step by step, using the fact that
+  $p \rightarrow q$ is false only when $p$ is true and $q$ is false.
+  \begin{itemize}
+    \item $A \rightarrow B = \mathbf{F} \rightarrow \mathbf{T} = \mathbf{T}$
+    \item $A \land C = \mathbf{F} \land \mathbf{F} = \mathbf{F}$
+    \item $B \rightarrow (A \land C) = \mathbf{T} \rightarrow \mathbf{F} = \mathbf{F}$
+    \item $P = \mathbf{T} \rightarrow \mathbf{F} = \mathbf{F}$
+  \end{itemize}
+  Therefore, $P$ is \textbf{False}.
+
+  \item We change $B$ from $\mathbf{T}$ to $\mathbf{F}$, keeping $A = \mathbf{F}$
+  and $C = \mathbf{F}$.
+  \begin{itemize}
+    \item $A \rightarrow B = \mathbf{F} \rightarrow \mathbf{F} = \mathbf{T}$
+    \item $A \land C = \mathbf{F} \land \mathbf{F} = \mathbf{F}$
+    \item $B \rightarrow (A \land C) = \mathbf{F} \rightarrow \mathbf{F} = \mathbf{T}$
+    \item $P = \mathbf{T} \rightarrow \mathbf{T} = \mathbf{T}$
+  \end{itemize}
+  Therefore, setting $B = \mathbf{F}$ makes $P$ \textbf{True}.
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 3
+
+
+%===========================
+%===========================
+
+\textbf{Question 4 [8]}\\
+We assess whether $P$ and $Q$ are logically valid,
+i.e.\ true in every possible model.
+
+\begin{enumerate}
+
+  \item[$P$:] $P = \forall x(Fx \rightarrow \forall y\, Fy)$
+  is \textbf{not} logically valid.
+  Consider a model with domain $\{a, b\}$ where $Fa$ is true
+  and $Fb$ is false.
+  Then $Fa \rightarrow \forall y\, Fy$ evaluates to
+  $\mathbf{T} \rightarrow \mathbf{F} = \mathbf{F}$,
+  so $P$ is false in this model.
+  Therefore $P$ is not logically valid.
+
+  \item[$Q$:] $Q = \exists x\,\forall y(Fx \rightarrow Fy)$
+  is logically valid.
+  In any model, consider two cases:
+  \begin{itemize}
+    \item If there exists an element $x_0$ such that $Fx_0$ is false,
+    then $Fx_0 \rightarrow Fy$ is vacuously true for all $y$,
+    so $Q$ holds.
+    \item If $Fx$ is true for all elements,
+    then for any $x$, $Fx \rightarrow Fy$ is true whenever $Fy$
+    is true for all $y$, so $Q$ holds.
+  \end{itemize}
+  In both cases $Q$ is true, therefore $Q$ is logically valid.
+
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 4
+
+%===========================
+%===========================
+
+\textbf{Question 5 [16]}\\
+
+\begin{enumerate}
+
+  \item \textbf{Definitions:}
+  \begin{itemize}
+    \item \textit{Symmetric}: $\forall a,b \in S,\;
+    (a,b) \in R \Rightarrow (b,a) \in R$
+    \item \textit{Antisymmetric}: $\forall a,b \in S,\;
+    (a,b) \in R \land (b,a) \in R \Rightarrow a = b$
+    \item \textit{Transitive}: $\forall a,b,c \in S,\;
+    (a,b) \in R \land (b,c) \in R \Rightarrow (a,c) \in R$
+  \end{itemize}
+
+  \item \textbf{Can $R$ be both symmetric and antisymmetric?}
+  Yes. Consider the identity relation
+  $R = \{(a,a) \mid a \in S\}$.
+  It is symmetric since $(a,a) \in R \Rightarrow (a,a) \in R$,
+  and antisymmetric since whenever $(a,b) \in R$ and $(b,a) \in R$,
+  we must have $a = b$.
+
+  \item \textbf{Can an antisymmetric relation also be transitive?}
+  Yes. The relation $\leq$ on $\mathbb{R}$ is both antisymmetric
+  ($a \leq b$ and $b \leq a$ implies $a = b$) and transitive
+  ($a \leq b$ and $b \leq c$ implies $a \leq c$).
+
+  \item \textbf{Is such a relation an equivalence?}
+  An equivalence relation must be reflexive, symmetric, and transitive.
+  The identity relation $R = \{(a,a) \mid a \in S\}$ satisfies
+  all three properties, so it is an equivalence relation.
+  However, not every symmetric and antisymmetric relation is an
+  equivalence: for example, the empty relation $R = \emptyset$
+  is symmetric and antisymmetric but not reflexive,
+  so it is not an equivalence relation.
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 5
+
+%===========================
+%===========================
+
+\textbf{Question 6 [14]}\\
+Let $f\colon\mathbb{R}\setminus\{-\frac{1}{2}\}
+\rightarrow \mathbb{R}$ be defined as
+$f(x) = \dfrac{12x-3}{4x+2}$.
+
+\begin{enumerate}
+
+  \item \textbf{Injectivity:}
+  Suppose $f(x_1) = f(x_2)$. Then:
+  \[
+    \frac{12x_1-3}{4x_1+2} = \frac{12x_2-3}{4x_2+2}
+  \]
+  Cross-multiplying:
+  \[
+    (12x_1-3)(4x_2+2) = (12x_2-3)(4x_1+2)
+  \]
+  Expanding both sides:
+  \[
+    48x_1x_2 + 24x_1 - 12x_2 - 6
+    = 48x_1x_2 + 24x_2 - 12x_1 - 6
+  \]
+  Simplifying:
+  \[
+    36x_1 = 36x_2 \implies x_1 = x_2
+  \]
+  Therefore $f$ is \textbf{injective}.
+
+  \textbf{Surjectivity:}
+  Solving $y = f(x)$ for $x$:
+  \[
+    y(4x+2) = 12x-3
+    \implies x(4y-12) = -3-2y
+    \implies x = \frac{-2y-3}{4y-12}
+  \]
+  This is undefined when $y = 3$, so no $x$ maps to $y = 3$.
+  Therefore $f$ is \textbf{not surjective}.
+
+  \item The inverse function is obtained from the above:
+  \[
+    f^{-1}(y) = \frac{-2y-3}{4y-12}
+  \]
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 6
+
+%===========================
+%===========================
+
+\textbf{Question 7 [24]}\\
+
+\begin{enumerate}
+
+  \item \textbf{Two advantages of triangular form:}
+  \begin{itemize}
+    \item \textit{Easy determinant}: the determinant equals
+    the product of the diagonal entries.
+    \item \textit{Efficient solving}: a triangular system can be
+    solved by forward or backward substitution in $O(n^2)$ time.
+  \end{itemize}
+
+  \item \textbf{Conditions for invertibility:}
+  A matrix has an inverse if and only if its determinant is
+  non-zero. For a triangular matrix, this means all diagonal
+  entries must be non-zero.
+
+  \item \textbf{Is triangular shape preserved under inversion?}
+  Yes. The inverse of an upper triangular matrix is also upper
+  triangular, and similarly for lower triangular matrices.
+  This follows from the structure of backward (or forward)
+  substitution, which preserves the triangular form.
+
+  \item \textbf{Computing $A^{-1}$:}
+  We apply row reduction to $[A \mid I]$:
+  \[
+    \left(\begin{array}{ccc|ccc}
+    2&1&-2&1&0&0\\
+    0&5&1&0&1&0\\
+    0&0&3&0&0&1
+    \end{array}\right)
+  \]
+  Applying $R_3 \leftarrow R_3/3$,
+  then $R_2 \leftarrow R_2 - R_3$,
+  $R_1 \leftarrow R_1 + 2R_3$,
+  then $R_2 \leftarrow R_2/5$,
+  $R_1 \leftarrow R_1 - R_2$,
+  finally $R_1 \leftarrow R_1/2$:
+  \[
+    A^{-1} = \begin{pmatrix}
+    1/2 & -1/10 & 11/30 \\
+    0   & 1/5   & -1/15 \\
+    0   & 0     & 1/3
+    \end{pmatrix}
+  \]
+
+  \item \textbf{Values of $c_{21}$ and $c_{33}$ in $C = A^{-1}+B$:}
+  \[
+    c_{21} = (A^{-1})_{21} + B_{21} = 0 + 4 = 4
+  \]
+  \[
+    c_{33} = (A^{-1})_{33} + B_{33} = \frac{1}{3} + 2
+    = \frac{7}{3}
+  \]
+
+  \item \textbf{Eigenvalues and eigenvectors of $B$:}
+  Since $B$ is lower triangular, the eigenvalues are the
+  diagonal entries:
+  \[
+    \lambda_1 = 1,\quad \lambda_2 = -3,\quad \lambda_3 = 2
+  \]
+  \textit{For $\lambda_1 = 1$}: solving $(B-I)\mathbf{v}=\mathbf{0}$:
+  \[
+    B - I = \begin{pmatrix}0&0&0\\4&-4&0\\-5&1&1\end{pmatrix}
+    \rightarrow \mathbf{v}_1 = \begin{pmatrix}1\\1\\4\end{pmatrix}
+  \]
+  \textit{For $\lambda_2 = -3$}: solving $(B+3I)\mathbf{v}=\mathbf{0}$:
+  \[
+    B+3I = \begin{pmatrix}4&0&0\\4&0&0\\-5&1&5\end{pmatrix}
+    \rightarrow \mathbf{v}_2 = \begin{pmatrix}0\\5\\-1\end{pmatrix}
+  \]
+  \textit{For $\lambda_3 = 2$}: solving $(B-2I)\mathbf{v}=\mathbf{0}$:
+  \[
+    B-2I = \begin{pmatrix}-1&0&0\\4&-5&0\\-5&1&0\end{pmatrix}
+    \rightarrow \mathbf{v}_3 = \begin{pmatrix}0\\0\\1\end{pmatrix}
+  \]
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END QUESTION 7
+
+\paragraph{Tools and References}
+Perplexity AI (\texttt{perplexity.ai}) was used as an assistive 
+tool to support the organisation and typesetting of responses.
+
+\end{document}
+
+
+
+\end{document}
